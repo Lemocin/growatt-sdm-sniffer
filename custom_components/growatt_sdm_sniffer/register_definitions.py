@@ -12,7 +12,7 @@ class Register:
     address: int
     key: str
     name: str
-    device_class: str
+    device_class: str | None
     unit: str | None
     precision: int = 2
     state_class: str = "measurement"
@@ -28,6 +28,15 @@ INPUTS = (
     Register(0x0C, "power_l1", "Active power L1", "power", "W", 1),
     Register(0x0E, "power_l2", "Active power L2", "power", "W", 1),
     Register(0x10, "power_l3", "Active power L3", "power", "W", 1),
+    Register(0x12, "apparent_power_l1", "Apparent power L1", "apparent_power", "VA", 1),
+    Register(0x14, "apparent_power_l2", "Apparent power L2", "apparent_power", "VA", 1),
+    Register(0x16, "apparent_power_l3", "Apparent power L3", "apparent_power", "VA", 1),
+    Register(0x18, "reactive_power_l1", "Reactive power L1", "reactive_power", "var", 1),
+    Register(0x1A, "reactive_power_l2", "Reactive power L2", "reactive_power", "var", 1),
+    Register(0x1C, "reactive_power_l3", "Reactive power L3", "reactive_power", "var", 1),
+    Register(0x1E, "power_factor_l1", "Power factor L1", "power_factor", None, 3),
+    Register(0x20, "power_factor_l2", "Power factor L2", "power_factor", None, 3),
+    Register(0x22, "power_factor_l3", "Power factor L3", "power_factor", None, 3),
     Register(0x34, "power", "Total active power", "power", "W", 1),
     Register(0x38, "apparent_power", "Total apparent power", "apparent_power", "VA", 1),
     Register(0x3C, "reactive_power", "Total reactive power", "reactive_power", "var", 1),
@@ -37,7 +46,12 @@ INPUTS = (
     Register(0x4A, "export_energy", "Export active energy", "energy", "kWh", 3, "total_increasing"),
     Register(0x4C, "import_reactive_energy", "Import reactive energy", "reactive_energy", "kvarh", 3, "total_increasing"),
     Register(0x4E, "export_reactive_energy", "Export reactive energy", "reactive_energy", "kvarh", 3, "total_increasing"),
+    Register(0x50, "apparent_energy", "Total apparent energy", None, "kVAh", 3, "total_increasing"),
+    Register(0xC8, "voltage_l1_l2", "Voltage L1–L2", "voltage", "V"),
+    Register(0xCA, "voltage_l2_l3", "Voltage L2–L3", "voltage", "V"),
+    Register(0xCC, "voltage_l3_l1", "Voltage L3–L1", "voltage", "V"),
     Register(0x156, "total_energy", "Total active energy", "energy", "kWh", 3, "total_increasing"),
+    Register(0x158, "total_reactive_energy", "Total reactive energy", "reactive_energy", "kvarh", 3, "total_increasing"),
 )
 DOCUMENTED_WORDS = frozenset(offset for item in INPUTS for offset in (item.address, item.address + 1))
 

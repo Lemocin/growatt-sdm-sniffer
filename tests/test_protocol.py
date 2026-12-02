@@ -6,7 +6,12 @@ import unittest
 from custom_components.growatt_sdm_sniffer.modbus_crc import crc16, valid_crc
 from custom_components.growatt_sdm_sniffer.modbus_parser import RTUParser
 from custom_components.growatt_sdm_sniffer.observations import Observations
-from custom_components.growatt_sdm_sniffer.register_definitions import INPUTS, interpretations, reference
+from custom_components.growatt_sdm_sniffer.register_definitions import (
+    DOCUMENTED_WORDS,
+    INPUTS,
+    interpretations,
+    reference,
+)
 
 
 def adu(hex_payload: str) -> bytes:
@@ -20,6 +25,30 @@ REPLY = bytes.fromhex("01 04 04 43 66 33 34 1B 38")
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_six_growatt_blocks_cover_all_named_measurements(self):
+        requests = ((0x00, 18), (0x12, 18), (0x34, 12), (0x46, 12), (0xC8, 6), (0x156, 4))
+        traffic = bytearray()
+        for start, count in requests:
+            request = struct.pack(">BBHH", 2, 4, start, count)
+            # Use the offset as a distinguishable synthetic reading in every slot.
+            words = b"".join(struct.pack(">f", address) for address in range(start, start + count, 2))
+            reply = bytes((2, 4, len(words))) + words
+            traffic.extend(adu(request.hex()) + adu(reply.hex()))
+        readings = {}
+        raw_words = set()
+        for frame in RTUParser().feed(bytes(traffic), 0):
+            if frame.direction != "slave_to_master":
+                continue
+            self.assertIsNone(frame.issue)
+            raw_words.update(range(frame.start, frame.start + frame.count))
+            for item in INPUTS:
+                index = item.address - frame.start
+                if 0 <= index < len(frame.words) - 1:
+                    readings[item.key] = interpretations(frame.words[index:index + 2], "big", "big")["float32"]
+        self.assertEqual(len(readings), 33)
+        self.assertEqual(readings, {item.key: float(item.address) for item in INPUTS})
+        self.assertEqual(raw_words - DOCUMENTED_WORDS, {0x36, 0x37, 0x3A, 0x3B})
+
     def test_growatt_energy_block_for_meter_two(self):
         request = bytes.fromhex("02 04 00 46 00 0C 11 E9")
         # Replay the observed block layout with synthetic energy values.

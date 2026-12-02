@@ -11,21 +11,10 @@
       },
       "usb": {
         "title": "USB capture",
-        "description": "Use the same serial settings as your working capture. Setup does not send a test request.",
+        "description": "Preset for new entries: 9600 baud, 8N1, meter address 2.",
         "data": {
           "device": "Serial device path",
-          "baudrate": "Baud rate",
-          "parity": "Parity",
-          "stopbits": "Stop bits",
-          "databits": "Data bits",
-          "slave": "Meter slave address",
-          "mode": "Register decoding mode",
-          "byte_order": "Byte order within each word",
-          "word_order": "Word order within 32-bit values",
-          "debug": "Enable live frame events and verbose logging",
-          "discover": "Create unknown register sensors",
-          "unknown_limit": "Maximum unknown register sensors",
-          "stale_after": "Mark observations stale after (seconds)"
+          "advanced": "Advanced settings"
         }
       },
       "tcp": {
@@ -34,6 +23,16 @@
         "data": {
           "host": "IP address or hostname",
           "port": "TCP port",
+          "advanced": "Advanced settings"
+        }
+      },
+      "advanced": {
+        "title": "Advanced settings",
+        "data": {
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "stopbits": "Stop bits",
+          "databits": "Data bits",
           "slave": "Meter slave address",
           "mode": "Register decoding mode",
           "byte_order": "Byte order within each word",
@@ -61,21 +60,10 @@
       },
       "usb": {
         "title": "USB capture",
-        "description": "Use the same serial settings as your working capture. Setup does not send a test request.",
+        "description": "Preset for new entries: 9600 baud, 8N1, meter address 2.",
         "data": {
           "device": "Serial device path",
-          "baudrate": "Baud rate",
-          "parity": "Parity",
-          "stopbits": "Stop bits",
-          "databits": "Data bits",
-          "slave": "Meter slave address",
-          "mode": "Register decoding mode",
-          "byte_order": "Byte order within each word",
-          "word_order": "Word order within 32-bit values",
-          "debug": "Enable live frame events and verbose logging",
-          "discover": "Create unknown register sensors",
-          "unknown_limit": "Maximum unknown register sensors",
-          "stale_after": "Mark observations stale after (seconds)"
+          "advanced": "Advanced settings"
         }
       },
       "tcp": {
@@ -84,6 +72,16 @@
         "data": {
           "host": "IP address or hostname",
           "port": "TCP port",
+          "advanced": "Advanced settings"
+        }
+      },
+      "advanced": {
+        "title": "Advanced settings",
+        "data": {
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "stopbits": "Stop bits",
+          "databits": "Data bits",
           "slave": "Meter slave address",
           "mode": "Register decoding mode",
           "byte_order": "Byte order within each word",

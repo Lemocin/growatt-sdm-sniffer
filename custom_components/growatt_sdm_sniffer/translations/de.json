@@ -11,21 +11,10 @@
       },
       "usb": {
         "title": "USB-Mitschnitt",
-        "description": "Die Schnittstelleneinstellungen des funktionierenden Mitschnitts verwenden. Die Einrichtung sendet keine Testanfrage.",
+        "description": "Voreinstellung für neue Geräte: 9600 Baud, 8N1, Zähleradresse 2.",
         "data": {
           "device": "Pfad des seriellen Geräts",
-          "baudrate": "Baudrate",
-          "parity": "Parität",
-          "stopbits": "Stoppbits",
-          "databits": "Datenbits",
-          "slave": "Modbus-Adresse des Zählers",
-          "mode": "Modus zur Registerdekodierung",
-          "byte_order": "Bytereihenfolge innerhalb eines Worts",
-          "word_order": "Wortreihenfolge bei 32-Bit-Werten",
-          "debug": "Live-Ereignisse und ausführliche Protokollierung aktivieren",
-          "discover": "Sensoren für unbekannte Register erstellen",
-          "unknown_limit": "Höchstzahl unbekannter Registersensoren",
-          "stale_after": "Werte als veraltet markieren nach (Sekunden)"
+          "advanced": "Erweiterte Einstellungen"
         }
       },
       "tcp": {
@@ -34,6 +23,16 @@
         "data": {
           "host": "IP-Adresse oder Hostname",
           "port": "TCP-Port",
+          "advanced": "Erweiterte Einstellungen"
+        }
+      },
+      "advanced": {
+        "title": "Erweiterte Einstellungen",
+        "data": {
+          "baudrate": "Baudrate",
+          "parity": "Parität",
+          "stopbits": "Stoppbits",
+          "databits": "Datenbits",
           "slave": "Modbus-Adresse des Zählers",
           "mode": "Modus zur Registerdekodierung",
           "byte_order": "Bytereihenfolge innerhalb eines Worts",
@@ -61,21 +60,10 @@
       },
       "usb": {
         "title": "USB-Mitschnitt",
-        "description": "Die Schnittstelleneinstellungen des funktionierenden Mitschnitts verwenden. Die Einrichtung sendet keine Testanfrage.",
+        "description": "Voreinstellung für neue Geräte: 9600 Baud, 8N1, Zähleradresse 2.",
         "data": {
           "device": "Pfad des seriellen Geräts",
-          "baudrate": "Baudrate",
-          "parity": "Parität",
-          "stopbits": "Stoppbits",
-          "databits": "Datenbits",
-          "slave": "Modbus-Adresse des Zählers",
-          "mode": "Modus zur Registerdekodierung",
-          "byte_order": "Bytereihenfolge innerhalb eines Worts",
-          "word_order": "Wortreihenfolge bei 32-Bit-Werten",
-          "debug": "Live-Ereignisse und ausführliche Protokollierung aktivieren",
-          "discover": "Sensoren für unbekannte Register erstellen",
-          "unknown_limit": "Höchstzahl unbekannter Registersensoren",
-          "stale_after": "Werte als veraltet markieren nach (Sekunden)"
+          "advanced": "Erweiterte Einstellungen"
         }
       },
       "tcp": {
@@ -84,6 +72,16 @@
         "data": {
           "host": "IP-Adresse oder Hostname",
           "port": "TCP-Port",
+          "advanced": "Erweiterte Einstellungen"
+        }
+      },
+      "advanced": {
+        "title": "Erweiterte Einstellungen",
+        "data": {
+          "baudrate": "Baudrate",
+          "parity": "Parität",
+          "stopbits": "Stoppbits",
+          "databits": "Datenbits",
           "slave": "Modbus-Adresse des Zählers",
           "mode": "Modus zur Registerdekodierung",
           "byte_order": "Bytereihenfolge innerhalb eines Worts",

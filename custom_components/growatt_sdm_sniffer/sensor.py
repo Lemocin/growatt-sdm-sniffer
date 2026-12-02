@@ -52,7 +52,8 @@ class Measurement(CaptureEntity, SensorEntity):
     def __init__(self, capture: CaptureCoordinator, register: Register) -> None:
         super().__init__(capture, register.key, register.name)
         self.key = register.key
-        self._attr_device_class = SensorDeviceClass(register.device_class)
+        if register.device_class is not None:
+            self._attr_device_class = SensorDeviceClass(register.device_class)
         self._attr_state_class = SensorStateClass(register.state_class)
         self._attr_native_unit_of_measurement = register.unit
         self._attr_suggested_display_precision = register.precision

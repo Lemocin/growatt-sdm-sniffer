@@ -55,6 +55,7 @@ class _Settings:
     """Shared forms for first-time setup and changes to an existing entry."""
 
     connection = "usb"
+    _capture_data: dict
 
     def _values(self) -> dict:
         return DEFAULTS.copy()
@@ -83,10 +84,10 @@ class _Settings:
         values = {**self._values(), **(user_input or {})}
         if user_input is not None:
             data = {**values, "connection": self.connection}
+            advanced = data.pop("advanced", False)
             try:
                 if self.connection == "usb":
                     data["device"] = _device(data["device"])
-
                 else:
                     data["host"] = _host(data["host"])
             except vol.Invalid:
@@ -102,19 +103,37 @@ class _Settings:
                 if endpoint in occupied:
                     errors["base"] = "already_configured"
                 else:
+                    if advanced:
+                        self._capture_data = data
+                        return await self.async_step_advanced()
                     return self._finish(data)
         fields = {}
         if self.connection == "usb":
             devices = await self.hass.async_add_executor_job(_serial_devices)
             fields.update(
                 device=_select("device", sorted(set(devices) | {values["device"]}), custom_value=True),
+            )
+        else:
+            fields.update(host=str, port=_integer(1, 65535))
+        fields["advanced"] = bool
+        return self.async_show_form(step_id=self.connection, errors=errors,
+                                    data_schema=vol.Schema({
+                                        vol.Required(key, default=values.get(key, False)): validator
+                                        for key, validator in fields.items()
+                                    }))
+
+    async def async_step_advanced(self, user_input: dict | None = None) -> ConfigFlowResult:
+        """Customize the saved preset or options before submitting the entry."""
+        if user_input is not None:
+            return self._finish({**self._capture_data, **user_input})
+        fields = {}
+        if self.connection == "usb":
+            fields.update(
                 baudrate=_integer(1200, 115200),
                 parity=_select("parity", ["N", "E", "O"]),
                 stopbits=_select("stopbits", ["1", "1.5", "2"]),
                 databits=_integer(5, 8),
             )
-        else:
-            fields.update(host=str, port=_integer(1, 65535))
         fields.update(
             slave=_integer(1, 247),
             mode=_select("mode", ["meter", "raw"]),
@@ -123,9 +142,9 @@ class _Settings:
             debug=bool, discover=bool, unknown_limit=_integer(1, 100),
             stale_after=_integer(5, 86400),
         )
-        return self.async_show_form(step_id=self.connection, errors=errors,
+        return self.async_show_form(step_id="advanced",
                                     data_schema=vol.Schema({
-                                        vol.Required(key, default=values[key]): validator
+                                        vol.Required(key, default=self._capture_data[key]): validator
                                         for key, validator in fields.items()
                                     }))
 
