@@ -1,0 +1,143 @@
+{
+  "title": "Growatt SDM630 Passive Sniffer",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connection",
+        "description": "Choose the source of the raw RTU byte stream.",
+        "data": {
+          "connection": "Connection type"
+        }
+      },
+      "usb": {
+        "title": "USB capture",
+        "description": "Use the same serial settings as your working capture. Setup does not send a test request.",
+        "data": {
+          "device": "Serial device path",
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "stopbits": "Stop bits",
+          "databits": "Data bits",
+          "slave": "Meter slave address",
+          "mode": "Register decoding mode",
+          "byte_order": "Byte order within each word",
+          "word_order": "Word order within 32-bit values",
+          "debug": "Enable live frame events and verbose logging",
+          "discover": "Create unknown register sensors",
+          "unknown_limit": "Maximum unknown register sensors",
+          "stale_after": "Mark observations stale after (seconds)"
+        }
+      },
+      "tcp": {
+        "title": "Raw TCP capture",
+        "description": "Enter the endpoint that forwards the raw RTU stream in both directions.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "TCP port",
+          "slave": "Meter slave address",
+          "mode": "Register decoding mode",
+          "byte_order": "Byte order within each word",
+          "word_order": "Word order within 32-bit values",
+          "debug": "Enable live frame events and verbose logging",
+          "discover": "Create unknown register sensors",
+          "unknown_limit": "Maximum unknown register sensors",
+          "stale_after": "Mark observations stale after (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_endpoint": "Enter a local /dev device path or a valid host address.",
+      "already_configured": "This capture endpoint is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Connection",
+        "description": "Choose the source of the raw RTU byte stream.",
+        "data": {
+          "connection": "Connection type"
+        }
+      },
+      "usb": {
+        "title": "USB capture",
+        "description": "Use the same serial settings as your working capture. Setup does not send a test request.",
+        "data": {
+          "device": "Serial device path",
+          "baudrate": "Baud rate",
+          "parity": "Parity",
+          "stopbits": "Stop bits",
+          "databits": "Data bits",
+          "slave": "Meter slave address",
+          "mode": "Register decoding mode",
+          "byte_order": "Byte order within each word",
+          "word_order": "Word order within 32-bit values",
+          "debug": "Enable live frame events and verbose logging",
+          "discover": "Create unknown register sensors",
+          "unknown_limit": "Maximum unknown register sensors",
+          "stale_after": "Mark observations stale after (seconds)"
+        }
+      },
+      "tcp": {
+        "title": "Raw TCP capture",
+        "description": "Enter the endpoint that forwards the raw RTU stream in both directions.",
+        "data": {
+          "host": "IP address or hostname",
+          "port": "TCP port",
+          "slave": "Meter slave address",
+          "mode": "Register decoding mode",
+          "byte_order": "Byte order within each word",
+          "word_order": "Word order within 32-bit values",
+          "debug": "Enable live frame events and verbose logging",
+          "discover": "Create unknown register sensors",
+          "unknown_limit": "Maximum unknown register sensors",
+          "stale_after": "Mark observations stale after (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_endpoint": "Enter a local /dev device path or a valid host address.",
+      "already_configured": "This capture endpoint is already configured."
+    }
+  },
+  "selector": {
+    "connection": {
+      "options": {
+        "usb": "USB serial",
+        "tcp": "Raw TCP"
+      }
+    },
+    "parity": {
+      "options": {
+        "N": "None",
+        "E": "Even",
+        "O": "Odd"
+      }
+    },
+    "stopbits": {
+      "options": {
+        "1": "1",
+        "2": "2",
+        "1.5": "1.5"
+      }
+    },
+    "mode": {
+      "options": {
+        "meter": "SDM630 measurements and raw diagnostics",
+        "raw": "Raw diagnostics only"
+      }
+    },
+    "byte_order": {
+      "options": {
+        "big": "Most significant byte first",
+        "little": "Least significant byte first"
+      }
+    },
+    "word_order": {
+      "options": {
+        "big": "Most significant word first",
+        "little": "Least significant word first"
+      }
+    }
+  }
+}

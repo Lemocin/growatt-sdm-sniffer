@@ -1,0 +1,17 @@
+{
+  "domain": "growatt_sdm_sniffer",
+  "name": "Growatt SDM630 Passive Sniffer",
+  "codeowners": [
+    "@Lemocin"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/Lemocin/growatt-sdm-sniffer",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "requirements": [
+    "pyserial==3.5",
+    "pyserial-asyncio==0.6"
+  ],
+  "version": "0.1.0",
+  "issue_tracker": "https://github.com/Lemocin/growatt-sdm-sniffer/issues"
+}

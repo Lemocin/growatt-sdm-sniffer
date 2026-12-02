@@ -1,0 +1,143 @@
+{
+  "title": "Passiver Growatt-SDM630-Mitschnitt",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbindung",
+        "description": "Quelle des unveränderten RTU-Datenstroms auswählen.",
+        "data": {
+          "connection": "Verbindungstyp"
+        }
+      },
+      "usb": {
+        "title": "USB-Mitschnitt",
+        "description": "Die Schnittstelleneinstellungen des funktionierenden Mitschnitts verwenden. Die Einrichtung sendet keine Testanfrage.",
+        "data": {
+          "device": "Pfad des seriellen Geräts",
+          "baudrate": "Baudrate",
+          "parity": "Parität",
+          "stopbits": "Stoppbits",
+          "databits": "Datenbits",
+          "slave": "Modbus-Adresse des Zählers",
+          "mode": "Modus zur Registerdekodierung",
+          "byte_order": "Bytereihenfolge innerhalb eines Worts",
+          "word_order": "Wortreihenfolge bei 32-Bit-Werten",
+          "debug": "Live-Ereignisse und ausführliche Protokollierung aktivieren",
+          "discover": "Sensoren für unbekannte Register erstellen",
+          "unknown_limit": "Höchstzahl unbekannter Registersensoren",
+          "stale_after": "Werte als veraltet markieren nach (Sekunden)"
+        }
+      },
+      "tcp": {
+        "title": "TCP-Rohdaten",
+        "description": "Adresse des Endpunkts eingeben, der RTU-Rohdaten aus beiden Richtungen weiterleitet.",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "TCP-Port",
+          "slave": "Modbus-Adresse des Zählers",
+          "mode": "Modus zur Registerdekodierung",
+          "byte_order": "Bytereihenfolge innerhalb eines Worts",
+          "word_order": "Wortreihenfolge bei 32-Bit-Werten",
+          "debug": "Live-Ereignisse und ausführliche Protokollierung aktivieren",
+          "discover": "Sensoren für unbekannte Register erstellen",
+          "unknown_limit": "Höchstzahl unbekannter Registersensoren",
+          "stale_after": "Werte als veraltet markieren nach (Sekunden)"
+        }
+      }
+    },
+    "error": {
+      "invalid_endpoint": "Einen lokalen /dev-Gerätepfad oder eine gültige Host-Adresse eingeben.",
+      "already_configured": "Dieser Mitschnitt-Endpunkt ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Verbindung",
+        "description": "Quelle des unveränderten RTU-Datenstroms auswählen.",
+        "data": {
+          "connection": "Verbindungstyp"
+        }
+      },
+      "usb": {
+        "title": "USB-Mitschnitt",
+        "description": "Die Schnittstelleneinstellungen des funktionierenden Mitschnitts verwenden. Die Einrichtung sendet keine Testanfrage.",
+        "data": {
+          "device": "Pfad des seriellen Geräts",
+          "baudrate": "Baudrate",
+          "parity": "Parität",
+          "stopbits": "Stoppbits",
+          "databits": "Datenbits",
+          "slave": "Modbus-Adresse des Zählers",
+          "mode": "Modus zur Registerdekodierung",
+          "byte_order": "Bytereihenfolge innerhalb eines Worts",
+          "word_order": "Wortreihenfolge bei 32-Bit-Werten",
+          "debug": "Live-Ereignisse und ausführliche Protokollierung aktivieren",
+          "discover": "Sensoren für unbekannte Register erstellen",
+          "unknown_limit": "Höchstzahl unbekannter Registersensoren",
+          "stale_after": "Werte als veraltet markieren nach (Sekunden)"
+        }
+      },
+      "tcp": {
+        "title": "TCP-Rohdaten",
+        "description": "Adresse des Endpunkts eingeben, der RTU-Rohdaten aus beiden Richtungen weiterleitet.",
+        "data": {
+          "host": "IP-Adresse oder Hostname",
+          "port": "TCP-Port",
+          "slave": "Modbus-Adresse des Zählers",
+          "mode": "Modus zur Registerdekodierung",
+          "byte_order": "Bytereihenfolge innerhalb eines Worts",
+          "word_order": "Wortreihenfolge bei 32-Bit-Werten",
+          "debug": "Live-Ereignisse und ausführliche Protokollierung aktivieren",
+          "discover": "Sensoren für unbekannte Register erstellen",
+          "unknown_limit": "Höchstzahl unbekannter Registersensoren",
+          "stale_after": "Werte als veraltet markieren nach (Sekunden)"
+        }
+      }
+    },
+    "error": {
+      "invalid_endpoint": "Einen lokalen /dev-Gerätepfad oder eine gültige Host-Adresse eingeben.",
+      "already_configured": "Dieser Mitschnitt-Endpunkt ist bereits eingerichtet."
+    }
+  },
+  "selector": {
+    "connection": {
+      "options": {
+        "usb": "USB seriell",
+        "tcp": "TCP-Rohdaten"
+      }
+    },
+    "parity": {
+      "options": {
+        "N": "Keine",
+        "E": "Gerade",
+        "O": "Ungerade"
+      }
+    },
+    "stopbits": {
+      "options": {
+        "1": "1",
+        "2": "2",
+        "1.5": "1,5"
+      }
+    },
+    "mode": {
+      "options": {
+        "meter": "SDM630-Messwerte und Rohdatendiagnose",
+        "raw": "Nur Rohdatendiagnose"
+      }
+    },
+    "byte_order": {
+      "options": {
+        "big": "Höchstwertiges Byte zuerst",
+        "little": "Niederwertigstes Byte zuerst"
+      }
+    },
+    "word_order": {
+      "options": {
+        "big": "Höchstwertiges Wort zuerst",
+        "little": "Niederwertigstes Wort zuerst"
+      }
+    }
+  }
+}
