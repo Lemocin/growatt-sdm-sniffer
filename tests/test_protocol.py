@@ -1,11 +1,12 @@
 """Regression coverage for passive RTU framing, association and discovery."""
 
+import struct
 import unittest
 
 from custom_components.growatt_sdm_sniffer.modbus_crc import crc16, valid_crc
 from custom_components.growatt_sdm_sniffer.modbus_parser import RTUParser
 from custom_components.growatt_sdm_sniffer.observations import Observations
-from custom_components.growatt_sdm_sniffer.register_definitions import interpretations, reference
+from custom_components.growatt_sdm_sniffer.register_definitions import INPUTS, interpretations, reference
 
 
 def adu(hex_payload: str) -> bytes:
@@ -19,6 +20,21 @@ REPLY = bytes.fromhex("01 04 04 43 66 33 34 1B 38")
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_growatt_energy_block_for_meter_two(self):
+        request = bytes.fromhex("02 04 00 46 00 0C 11 E9")
+        # Replay the observed block layout with synthetic energy values.
+        payload = struct.pack(">6f", 50.0, 1000.25, 2000.5, 0, 0, 0)
+        reply = adu((bytes((2, 4, len(payload))) + payload).hex())
+        response = RTUParser().feed(request + reply, 0)[-1]
+        self.assertIsNone(response.issue)
+        self.assertEqual((response.slave, response.start, response.count), (2, 0x46, 12))
+        energy = {}
+        for item in INPUTS:
+            if item.key in ("import_energy", "export_energy"):
+                index = item.address - response.start
+                energy[item.key] = interpretations(response.words[index:index + 2], "big", "big")["float32"]
+        self.assertEqual(energy, {"import_energy": 1000.25, "export_energy": 2000.5})
+
     def test_reference_crc(self):
         self.assertEqual(crc16(b"123456789"), 0x4B37)
         self.assertTrue(valid_crc(REQUEST))

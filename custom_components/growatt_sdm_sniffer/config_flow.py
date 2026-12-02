@@ -13,9 +13,9 @@ from .const import DEFAULTS, DOMAIN
 
 
 def _serial_devices() -> list[str]:
-    from serial.tools.list_ports import comports
+    from serialx import list_serial_ports
 
-    return sorted(set(glob.glob("/dev/serial/by-id/*")) | {port.device for port in comports()})
+    return sorted(set(glob.glob("/dev/serial/by-id/*")) | {port.device for port in list_serial_ports()})
 
 
 def _select(field: str, values: list[str], *, custom_value: bool = False) -> selector.SelectSelector:

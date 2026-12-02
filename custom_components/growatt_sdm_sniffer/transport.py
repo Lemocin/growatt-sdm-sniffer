@@ -6,48 +6,27 @@ from contextlib import asynccontextmanager
 from typing import Any
 
 
-def _open_serial(settings: Mapping[str, Any]) -> Any:
-    import serial
-
-    port = serial.Serial(
-        baudrate=settings["baudrate"], parity=settings["parity"],
-        stopbits=float(settings["stopbits"]), bytesize=settings["databits"],
-        xonxoff=False, rtscts=False, dsrdtr=False, exclusive=True,
-    )
-    port.port = settings["device"]
-    port.rts = False
-    port.dtr = False
-    port.open()
-    return port
-
-
 @asynccontextmanager
 async def open_capture(settings: Mapping[str, Any]) -> AsyncIterator[asyncio.StreamReader]:
     """Yield only a reader. The underlying transport is held for shutdown."""
-    if settings["connection"] == "usb":
-        import serial_asyncio
+    async with asyncio.timeout(10):
+        if settings["connection"] == "usb":
+            import serialx
 
-        loop = asyncio.get_running_loop()
-        opening = loop.run_in_executor(None, _open_serial, settings)
-        try:
-            port = await asyncio.shield(opening)
-        except asyncio.CancelledError:
-            def close_after_open(result: asyncio.Future) -> None:
-                if not result.cancelled() and result.exception() is None:
-                    loop.run_in_executor(None, result.result().close)
-
-            opening.add_done_callback(close_after_open)
-            raise
-        reader = asyncio.StreamReader()
-        protocol = asyncio.StreamReaderProtocol(reader)
-        try:
-            transport, _ = await serial_asyncio.connection_for_serial(loop, lambda: protocol, port)
-        except BaseException:
-            await loop.run_in_executor(None, port.close)
-            raise
-        writer = asyncio.StreamWriter(transport, protocol, reader, loop)
-    else:
-        async with asyncio.timeout(10):
+            try:
+                reader, writer = await serialx.open_serial_connection(
+                    url=settings["device"], baudrate=settings["baudrate"],
+                    parity=serialx.Parity(settings["parity"]),
+                    stopbits=serialx.StopBits(float(settings["stopbits"])),
+                    byte_size=settings["databits"], xonxoff=False, rtscts=False,
+                    dsrdtr=False, exclusive=True,
+                    # The combined pin options also support older Core serialx pins.
+                    rtsdtr_on_open=serialx.PinState.LOW,
+                    rtsdtr_on_close=serialx.PinState.LOW,
+                )
+            except serialx.SerialException as err:
+                raise OSError(str(err)) from err
+        else:
             reader, writer = await asyncio.open_connection(settings["host"], settings["port"])
     try:
         yield reader

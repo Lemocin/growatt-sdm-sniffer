@@ -21,6 +21,7 @@ DIAGNOSTICS = (
     ("total_frames", "Total frames received", None),
     ("valid_frames", "Valid frames", None),
     ("crc_error", "CRC errors", None),
+    ("incomplete_or_unframed", "Incomplete or unframed data", None),
     ("unknown", "Unknown registers", None),
     ("communication_errors", "Communication errors", None),
 )

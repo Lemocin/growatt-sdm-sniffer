@@ -32,45 +32,32 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_usb_deasserts_control_lines_and_only_receives(self):
         serial_calls = []
+        low = object()
 
-        class Serial:
-            def __init__(self, **settings):
-                serial_calls.append(settings)
-
-            def open(self):
-                serial_calls.append((self.port, self.rts, self.dtr))
-
+        class Writer:
             def close(self):
                 serial_calls.append("closed")
 
-        async def connect(loop, factory, port):
-            protocol = factory()
+            async def wait_closed(self):
+                serial_calls.append("waited")
 
-            class Transport(asyncio.Transport):
-                closed = False
+        async def open_serial_connection(**settings):
+            serial_calls.append(settings)
+            reader = asyncio.StreamReader()
+            reader.feed_data(b"USB bytes")
+            return reader, Writer()
 
-                def close(self):
-                    self.closed = True
-                    port.close()
-                    protocol.connection_lost(None)
-
-                def is_closing(self):
-                    return self.closed
-
-            transport = Transport()
-            protocol.connection_made(transport)
-            protocol.data_received(b"USB bytes")
-            return transport, protocol
-
-        modules = {"serial": types.SimpleNamespace(Serial=Serial),
-                   "serial_asyncio": types.SimpleNamespace(connection_for_serial=connect)}
-        with patch.dict(sys.modules, modules):
+        module = types.SimpleNamespace(
+            open_serial_connection=open_serial_connection,
+            Parity=str, StopBits=float, PinState=types.SimpleNamespace(LOW=low),
+        )
+        with patch.dict(sys.modules, {"serialx": module}):
             async with open_capture(DEFAULTS) as reader:
                 self.assertEqual(await reader.readexactly(9), b"USB bytes")
         self.assertEqual(serial_calls, [
-            dict(baudrate=9600, parity="E", stopbits=1.0, bytesize=8,
-                 xonxoff=False, rtscts=False, dsrdtr=False, exclusive=True),
-            ("/dev/ttyUSB0", False, False),
+            dict(url="/dev/ttyUSB0", baudrate=9600, parity="N", stopbits=1.0,
+                 byte_size=8, xonxoff=False, rtscts=False, dsrdtr=False,
+                 exclusive=True, rtsdtr_on_open=low, rtsdtr_on_close=low),
             "closed",
+            "waited",
         ])
-
